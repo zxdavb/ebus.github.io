@@ -265,8 +265,8 @@ r,,,MaxCylinderChargeTime,maximum cylinder charging time hwc (15=no limit),,,b52
 w,,,MaxCylinderChargeTime,maximum cylinder charging time hwc (15=no limit),,,b524,020100001700,value,,UIN,,min,minutes
 r,,,HwcLockTime,hwc lock time,,,b524,020000001800,ign,,IGN:4,,,,value,,UIN,,min,Lock time hot water current
 w,,,HwcLockTime,hwc lock time,,,b524,020100001800,value,,UIN,,min,Lock time hot water current
-[fm5config<=2]r,,,SolarFlowRate,solar flow rate: preset flow rate solar circuit for solar yield calculation,,,b524,020000001900,ign,,IGN:4,,,,value,,EXP,,l/min,
-[fm5config<=2]w,,,SolarFlowRate,solar flow rate: preset flow rate solar circuit for solar yield calculation,,,b524,020100001900,value,,EXP,,l/min,
+[fm5config<=2]r,,,SolarFlowRate,solar flow rate: preset flow rate solar circuit for solar yield calculation,,,b524,020000001900,ign,,IGN:4,,,,value,,EXP,,L/min,
+[fm5config<=2]w,,,SolarFlowRate,solar flow rate: preset flow rate solar circuit for solar yield calculation,,,b524,020100001900,value,,EXP,,L/min,
 r,,install,PumpAdditionalTime,pump additional time,,,b524,020000001b00,ign,,IGN:4,,,,value,,UIN,,min,chargepump additional operationtime
 w,,install,PumpAdditionalTime,pump additional time,,,b524,020100001b00,value,,UIN,,min,chargepump additional operationtime
 r,,install,HcAlternativePoint,hc alternative point,,,b524,020000002200,ign,,IGN:4,,,,value,,EXP,,°C,temperature
@@ -321,7 +321,7 @@ r,,,PrFuelSumHc,total fuel consumption heating,,,b524,020000005600,ign,,IGN:4,,,
 r,,,PrEnergySumHc,total energy consumption heating,,,b524,020000005700,ign,,IGN:4,,,,value,,ULG,,kWh,
 r,,,PrEnergySumHwc,total energy consumption hot water,,,b524,020000005800,ign,,IGN:4,,,,value,,ULG,,kWh,
 r,,,PrFuelSumHwc,total fuel consumption hot water,,,b524,020000005900,ign,,IGN:4,,,,value,,ULG,,kWh,
-r,,,MultiInputSetting,multifunction input configuration,,,b524,020000006a00,ign,,IGN:4,,,,value,,UCH,0=not_connected;1=circulation;2=photovoltaic;3=external_cooling,,,ign,,IGN:3,,,
+r,,,MultiInputSetting,multifunction input configuration,,,b524,020000006a00,ign,,IGN:4,,,,value,,UCH,0=not_connected;1=circulation;2=photovoltaic;3=external_cooling,,,ign,,IGN:1,,,
 w,,,MultiInputSetting,multifunction input configuration,,,b524,020100006a00,value,,UCH,0=not_connected;1=circulation;2=photovoltaic;3=external_cooling,,,ign,,IGN:3,,,
 r,,,Installer1,installer name 1 (first part),,,b524,020000006c00,ign,,IGN:4,,,,value,,STR:*,,,name
 w,,,Installer1,installer name 1 (first part),,,b524,020100006c00,value,,STR:*,,,name
@@ -648,18 +648,20 @@ r,,,VR92Addr7RoomHumidity,room humidity shown by VR92 address 7,,,b524,06000a070
 r,,,VR92Addr7RoomTemp,room temperature shown by VR92 address 7,,,b524,06000a070f00,ign,,IGN:4,,,,value,,EXP,,°C,temperature
 r,,,VR92Addr8RoomHumidity,room humidity shown by VR92 address 8,,,b524,06000a080700,ign,,IGN:4,,,,value,,EXP,,%,percentage
 r,,,VR92Addr8RoomTemp,room temperature shown by VR92 address 8,,,b524,06000a080f00,ign,,IGN:4,,,,value,,EXP,,°C,temperature
-r,,,StatEnergySumYear,,,,b516,1003ffff,source,m,UCH,1=solar;2=environment;3=electricity;4=gas,,the energy source,usage,m,UCH,0=all;3=heat;4=water;5=cool,,the energy usage,ign2,m,UCH,=0,,,year,m,UCH,2,,the year as offset from 2000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatSolarEnergySum,,,,b516,1000ffff01000000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatSolarEnergySumHc,,,,b516,1000ffff01030000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatSolarEnergySumHwc,,,,b516,1000ffff01040000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatEnvironmentEnergySum,,,,b516,1000ffff02000000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatEnvironmentEnergySumHc,,,,b516,1000ffff02030000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatEnvironmentEnergySumHwc,,,,b516,1000ffff02040000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatEnvironmentEnergySumCool,,,,b516,1000ffff02050000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatElectricEnergySum,,,,b516,1000ffff03000000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatElectricEnergySumHc,,,,b516,1000ffff03030000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatElectricEnergySumHwc,,,,b516,1000ffff03040000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatElectricEnergySumCool,,,,b516,1000ffff03050000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatFuelSum,,,,b516,1000ffff04000000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatFuelSumHc,,,,b516,1000ffff04030000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
-r,,,StatFuelSumHwc,,,,b516,1000ffff04040000,ign,,IGN:7,,,,value,,EXP,1000,kWh,
+r,,,StatEnergySumYear,,,,b516,1003ffff,source,m,UCH,1=solar;2=environment;3=electricity;4=gas,,the energy source,usage,m,UCH,0=all;3=heat;4=water;5=cool,,the energy usage,ign2,m,UCH,=0,,,year,m,UCH,2,,the year as offset from 2000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatSolarEnergySum,,,,b516,1000ffff01000000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatSolarEnergySumHc,,,,b516,1000ffff01030000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatSolarEnergySumHwc,,,,b516,1000ffff01040000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatSolarEnergySumCool,,,,b516,1000ffff01050000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatEnvironmentEnergySum,,,,b516,1000ffff02000000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatEnvironmentEnergySumHc,,,,b516,1000ffff02030000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatEnvironmentEnergySumHwc,,,,b516,1000ffff02040000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatEnvironmentEnergySumCool,,,,b516,1000ffff02050000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatElectricEnergySum,,,,b516,1000ffff03000000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatElectricEnergySumHc,,,,b516,1000ffff03030000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatElectricEnergySumHwc,,,,b516,1000ffff03040000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatElectricEnergySumCool,,,,b516,1000ffff03050000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatFuelSum,,,,b516,1000ffff04000000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatFuelSumHc,,,,b516,1000ffff04030000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatFuelSumHwc,,,,b516,1000ffff04040000,ign,,IGN:7,,,,value,,EXP,,kWh,
+r,,,StatFuelSumCool,,,,b516,1000ffff04050000,ign,,IGN:7,,,,value,,EXP,,kWh,
